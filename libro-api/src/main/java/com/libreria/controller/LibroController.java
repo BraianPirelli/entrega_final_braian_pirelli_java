@@ -52,7 +52,7 @@ public class LibroController {
 		return libroService.updateBook(id, libro);
 	}
 	
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public boolean deleteBook(@PathVariable int id) {
 		return libroService.deleteBook(id);
 	}
