@@ -1,13 +1,26 @@
 package com.libreria.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="libros")
 public class Libro {
-	private int serialNumber;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer serialNumber;
+	
 	private String name;
 	private int pages;
 	private String urlFrontCover;
-	private Categoria category;
+	private int category;
+
+	public Libro() {}
 	
-	public Libro(int serialNumber, String name, int pages, String urlFrontCover, Categoria category) {
+	public Libro(Integer serialNumber, String name, int pages, String urlFrontCover, int category) {
 		super();
 		this.serialNumber = serialNumber;
 		this.name = name;
@@ -16,14 +29,11 @@ public class Libro {
 		this.category = category;
 	}
 	
-	public Libro() {
-		super();
-	}
 	
-	public int getSerialNumber() {
+	public Integer getSerialNumber() {
 		return serialNumber;
 	}
-	public void setSerialNumber(int serialNumber) {
+	public void setSerialNumber(Integer serialNumber) {
 		this.serialNumber = serialNumber;
 	}
 	public String getName() {
@@ -44,10 +54,10 @@ public class Libro {
 	public void setUrlFrontCover(String urlFrontCover) {
 		this.urlFrontCover = urlFrontCover;
 	}
-	public Categoria getCategory() {
+	public int getCategory() {
 		return category;
 	}
-	public void setCategory(Categoria category) {
+	public void setCategory(int category) {
 		this.category = category;
 	}
 	

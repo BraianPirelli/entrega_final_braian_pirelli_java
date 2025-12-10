@@ -7,7 +7,7 @@ import com.libreria.model.Libro;
 
 
 @Repository
-public interface LibroRepository extends JpaRepository<Libro, Long> {
+public interface LibroRepository extends JpaRepository<Libro, Integer> {
 	
     // ===============================================
     // 🚀 MÉTODOS CRUD INCLUIDOS AUTOMÁTICAMENTE

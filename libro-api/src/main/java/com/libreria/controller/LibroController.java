@@ -1,15 +1,14 @@
 package com.libreria.controller;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.service.annotation.DeleteExchange;
-
 import com.libreria.model.Libro;
 import com.libreria.service.LibroService;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -18,10 +17,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
+@CrossOrigin(origins = "*")
 
 @RestController
 
-@RequestMapping("api/libros")
+@RequestMapping("/api/libros")
 public class LibroController {
 
 	private LibroService libroService;
@@ -37,23 +37,40 @@ public class LibroController {
 	}
 	
 	@GetMapping("/{id}")
-	public List<Libro> findBook(@RequestParam int id) {
-		return libroService.findBook(id);
+	public ResponseEntity<Libro> findBook(@PathVariable int id) {
+		return libroService.findBook(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
 	}
 	
 	@PostMapping()
-	public boolean addBook(@RequestBody Libro libro) {
+	public Libro addBook(@RequestBody Libro libro) {
 		return libroService.addBook(libro);
 	}
 	
 	
 	@PutMapping("/{id}")
-	public boolean updateBook(@PathVariable int id, @RequestBody Libro libro) {
-		return libroService.updateBook(id, libro);
+	public ResponseEntity<Libro> updateBook(@PathVariable int id, @RequestBody Libro libro) {
+		Libro actualizado = libroService.updateBook(id, libro);
+		if(actualizado == null) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(actualizado);
 	}
 	
 	@DeleteMapping("/{id}")
-	public boolean deleteBook(@PathVariable int id) {
-		return libroService.deleteBook(id);
+	public ResponseEntity<Void> deleteBook(@PathVariable int id) {
+		if(libroService.findBook(id) == null) {
+			return ResponseEntity.notFound().build();
+		}
+		libroService.deleteBook(id);
+		return ResponseEntity.noContent().build();
+		
 	}
 }
+
+
+
+
+
+

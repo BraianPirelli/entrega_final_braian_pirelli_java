@@ -1,17 +1,18 @@
 package com.libreria.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.libreria.model.Libro;
 
 public interface LibroService {
 	
 	public List<Libro> listBooks();
-	public List<Libro> findBook(int id);
+	public Optional<Libro> findBook(Integer id);
 	
-	public boolean addBook(Libro libro);
+	public Libro addBook(Libro libro);
 	
-	public boolean updateBook(int id, Libro libro);
+	public Libro updateBook(Integer id, Libro libro);
 	
-	public boolean deleteBook(int id);
+	public void deleteBook(Integer id);
 }
