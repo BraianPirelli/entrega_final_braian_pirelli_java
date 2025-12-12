@@ -60,7 +60,7 @@ public class LibroController {
 	
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteBook(@PathVariable int id) {
-		if(libroService.findBook(id) == null) {
+		if(libroService.findBook(id).isEmpty()) {
 			return ResponseEntity.notFound().build();
 		}
 		libroService.deleteBook(id);

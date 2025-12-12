@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import com.libreria.model.Libro;
 
 
+
 @Repository
 public interface LibroRepository extends JpaRepository<Libro, Integer> {
 	
