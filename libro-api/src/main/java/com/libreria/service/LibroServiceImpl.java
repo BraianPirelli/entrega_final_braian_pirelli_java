@@ -1,10 +1,10 @@
 package com.libreria.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.libreria.exception.ResourceNotFoundException;
 import com.libreria.model.Libro;
 import com.libreria.repository.LibroRepository;
 
@@ -24,8 +24,8 @@ public class LibroServiceImpl implements LibroService{
 	}	
 
 	@Override
-	public Optional<Libro> findBook(Integer id) {
-		return libroRepository.findById(id);
+	public Libro findBook(Integer id) {
+		return findBookOrThrow(id);
 	}
 
 	@Override
@@ -35,21 +35,24 @@ public class LibroServiceImpl implements LibroService{
 
 	@Override
 	public Libro updateBook(Integer id, Libro libro) {
-		Optional<Libro> auxR = libroRepository.findById(id);
-		Libro aux = auxR.get();
+		Libro existing = findBookOrThrow(id);
 
-		aux.setSerialNumber(id);
-		aux.setName(libro.getName());
-		aux.setPages(libro.getPages());
-		aux.setUrlFrontCover(libro.getUrlFrontCover());
-		aux.setCategory(libro.getCategory());
+		existing.setName(libro.getName());
+		existing.setPages(libro.getPages());
+		existing.setUrlFrontCover(libro.getUrlFrontCover());
+		existing.setCategory(libro.getCategory());
 		
-		return libroRepository.save(aux);
+		return libroRepository.save(existing);
 	}
 
 	@Override
-	public void deleteBook(Integer id) {	
+	public void deleteBook(Integer id) {
+		findBookOrThrow(id);
 		libroRepository.deleteById(id);
 	}
-	
+
+	private Libro findBookOrThrow(Integer id) {
+		return libroRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Libro", id));
+	}
 }
