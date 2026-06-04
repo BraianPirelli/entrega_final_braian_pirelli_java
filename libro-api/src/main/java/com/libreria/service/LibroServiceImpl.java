@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.libreria.exception.ResourceNotFoundException;
 import com.libreria.model.Libro;
 import com.libreria.repository.LibroRepository;
 
@@ -35,10 +36,9 @@ public class LibroServiceImpl implements LibroService{
 
 	@Override
 	public Libro updateBook(Integer id, Libro libro) {
-		Optional<Libro> auxR = libroRepository.findById(id);
-		Libro aux = auxR.get();
+		Libro aux = libroRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Libro", id));
 
-		aux.setSerialNumber(id);
 		aux.setName(libro.getName());
 		aux.setPages(libro.getPages());
 		aux.setUrlFrontCover(libro.getUrlFrontCover());
@@ -48,7 +48,10 @@ public class LibroServiceImpl implements LibroService{
 	}
 
 	@Override
-	public void deleteBook(Integer id) {	
+	public void deleteBook(Integer id) {
+		if (!libroRepository.existsById(id)) {
+			throw new ResourceNotFoundException("Libro", id);
+		}
 		libroRepository.deleteById(id);
 	}
 	
