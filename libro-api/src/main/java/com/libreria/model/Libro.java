@@ -5,6 +5,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name="libros")
@@ -13,9 +16,17 @@ public class Libro {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer serialNumber;
 	
+	@NotBlank(message = "Book name is required")
+	@Size(max = 255, message = "Book name must not exceed 255 characters")
 	private String name;
+
+	@Min(value = 1, message = "Pages must be at least 1")
 	private int pages;
+
+	@Size(max = 2048, message = "URL must not exceed 2048 characters")
 	private String urlFrontCover;
+
+	@Min(value = 0, message = "Category must be a non-negative number")
 	private int category;
 
 	public Libro() {}

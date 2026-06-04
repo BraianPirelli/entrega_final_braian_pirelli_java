@@ -36,9 +36,11 @@ public class LibroServiceImpl implements LibroService{
 	@Override
 	public Libro updateBook(Integer id, Libro libro) {
 		Optional<Libro> auxR = libroRepository.findById(id);
+		if (auxR.isEmpty()) {
+			return null;
+		}
 		Libro aux = auxR.get();
 
-		aux.setSerialNumber(id);
 		aux.setName(libro.getName());
 		aux.setPages(libro.getPages());
 		aux.setUrlFrontCover(libro.getUrlFrontCover());
